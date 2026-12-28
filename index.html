@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Design Study Hub · 2026CSAE101</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Top Mission Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <button class="brand" data-view="roadmap" title="Back to Roadmap">
+          <span class="brand-mark">DD</span>
+          <span class="brand-text">
+            <strong>Digital Design</strong>
+            <small>2026CSAE101 · P-LH-102 - 34</small>
+          </span>
+        </button>
+        <div class="countdown-pill" id="countdown-pill" title="End-Semester Exam: Tue, Dec 22, 2026 · 12:00 PM">
+          <span class="pulse-dot"></span>
+          <span id="countdown-text">Loading countdown…</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <button class="nav-tab active" data-view="roadmap">Roadmap</button>
+        <button class="nav-tab" data-view="study">Study</button>
+        <button class="nav-tab" data-view="mock">Mock Exam</button>
+        <button class="nav-tab" data-view="cheatsheet">Cheat Sheet</button>
+        <button class="nav-tab" data-view="blind">Quiz Blind</button>
+        <button class="nav-tab" data-view="files">Files</button>
+      </nav>
+
+      <div class="topbar-stats">
+        <div class="stat-chip" title="Steps completed out of 35">
+          <span class="stat-val" id="hdr-steps">0/35</span>
+          <span class="stat-lbl">steps</span>
+        </div>
+        <div class="stat-chip accent" title="Exam marks unlocked">
+          <span class="stat-val" id="hdr-marks">0/40m</span>
+          <span class="stat-lbl">locked</span>
+        </div>
+        <div class="stat-chip streak" title="Current win streak">
+          <span class="stat-val" id="hdr-streak">0</span>
+          <span class="stat-lbl">streak</span>
+        </div>
+        <button class="icon-btn" id="theme-toggle" title="Toggle light/dark theme" aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+    <div class="global-progress-track" title="Overall syllabus progress">
+      <div class="global-progress-fill" id="global-progress-fill" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="app-root" class="app-root">
+    <!-- Rendered dynamically by js/app.js -->
+  </main>
+
+  <!-- Inline Video Modal -->
+  <div id="video-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card modal-video">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" id="video-modal-channel">Video Lesson · Watch at 1.5x</span>
+          <h3 id="video-modal-title">Video Title</h3>
+        </div>
+        <div class="modal-head-actions">
+          <a id="video-modal-ext" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">Open on YouTube ↗</a>
+          <button class="icon-btn" data-close-modal aria-label="Close video">✕</button>
+        </div>
+      </div>
+      <div class="video-frame-wrap">
+        <iframe id="video-iframe" title="Study video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="modal-foot">
+        <span class="muted">Tip: Click the gear icon inside the player and set Playback Speed to <strong>1.5x</strong>.</span>
+        <button class="btn btn-sm btn-emerald" id="video-modal-mark-watched">✓ Done watching — mark watched</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings / Backup Modal -->
+  <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-backdrop" data-close-settings></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="settings-modal-title">Progress Backup & Settings</h3>
+        <button class="icon-btn" data-close-settings aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body stack">
+        <p class="muted" id="sync-status-line">Checking server sync…</p>
+        <div class="btn-row">
+          <button class="btn btn-secondary" id="btn-export-progress">Export progress JSON</button>
+          <label class="btn btn-secondary file-label">
+            Import JSON
+            <input type="file" id="input-import-progress" accept="application/json" hidden />
+          </label>
+        </div>
+        <hr class="divider" />
+        <div class="danger-zone">
+          <div>
+            <strong>Reset all progress</strong>
+            <p class="muted small">Clears watched checks, solved questions, streaks, and mock attempts.</p>
+          </div>
+          <button class="btn btn-danger btn-sm" id="btn-reset-progress">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts (ordered, zero-build) -->
+  <script src="js/curriculum_b1_b2.js"></script>
+  <script src="js/curriculum_b3.js"></script>
+  <script src="js/curriculum_b4_b5.js"></script>
+  <script src="js/curriculum_b6.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/tools.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
